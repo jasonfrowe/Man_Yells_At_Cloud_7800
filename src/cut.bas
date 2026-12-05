@@ -2,7 +2,8 @@
   rem  THE CUTSCENES (prototype 6, bank 7): the story's linking scenes,
   rem  teletype text in 40 columns (cut.asm, on text40.asm). cutid says
   rem  which (storyboard/script.txt). Button 1 finishes a page, then turns
-  rem  it; after the last, the story goes on (scenedone).
+  rem  it; after the last, the story goes on (scenedone). The music is the
+  rem  story's own (MUS_STORY), the credits' the potluck's.
   rem ======================================================================
 
   dim cutid = $2716
@@ -13,6 +14,15 @@
 cutscene
   asm
   jsr c_enter
+  ; the story's theme (on from the last cutscene, if it's still playing);
+  ; the credits have the potluck's
+  lda #MUS_STORY
+  ldx cutid
+  cpx #CUT_CREDITS
+  bne cut_mus
+  lda #MUS_POTLUCK
+cut_mus
+  jsr mus_ensure
 end
   sfxon = 1 : AUDV0 = 0 : AUDV1 = 0
   BACKGRND = $00

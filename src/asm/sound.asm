@@ -91,6 +91,7 @@ sfx_hi    = $257E
 pk2       = $2580 ; 1: a second POKEY at $0440
 mus_frame = $2581
 sfx_on    = $2582
+mus_cur   = $2583 ; the song mus_play started
 
 snd_init
     jsr snd_detect
@@ -198,8 +199,18 @@ snd_detect_yes
     sec
     rts
 
+; mus_ensure: song A, unless it's already playing (a scene after a scene
+; with the same song: it goes on, not from the top)
+mus_ensure
+    ldx mus_on
+    beq mus_play
+    cmp mus_cur
+    bne mus_play
+    rts
+
 ; mus_play: song A
 mus_play
+    sta mus_cur
     tax
     lda #0
     sta mus_on              ; keep the NMI out

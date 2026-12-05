@@ -26,7 +26,7 @@
 @user maria    DOCMARIA      7 maria    | CHIP HISTORIAN
 
 # ---------------------------------------------------------------------------
-@day 1 | MON EVE
+@day 1 | TUE EVE
 @game | SUPER PADDLE BALL DELUXE
 
 @thread pixelkid release | *** SUPER PADDLE BALL DELUXE *** OUT!!
@@ -106,7 +106,7 @@ THEN IT CRASHED. DOES THAT COUNT?
 IT DOES NOT.
 
 # ---------------------------------------------------------------------------
-@day 3 | FRI EVE
+@day 3 | THU EVE
 @game | 7800 SKYWOLFENDOOMRIM
 
 @thread pixelkid release | 7800 SKYWOLFENDOOMRIM - OPEN WORLD!!!

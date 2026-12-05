@@ -223,6 +223,18 @@ f_ld_t1
     inc f_rel
     jmp f_ld_t
 f_ld_x
+    ; (in the story, until the evening's review is posted: no logging off)
+    lda story
+    beq f_ld_x2
+    ldx f_day
+    cpx #3
+    bcs f_ld_x2
+    lda rev_done,x
+    bne f_ld_x2
+    lda #<f_hlock
+    ldy #>f_hlock
+    jmp f_help
+f_ld_x2
     lda #<f_hlist
     ldy #>f_hlist
     jmp f_help
@@ -779,6 +791,7 @@ f_info
 f_hdr      .byte "7800 HOMEBREW > NEW RELEASES",0
 f_replies  .byte "REPLIES",0
 f_hlist    .byte "UP/DOWN, 1: READ, 2: LOG OFF",0
+f_hlock    .byte "UP/DOWN, 1: READ. THE KID POSTED AGAIN.",0
 f_hthr     .byte "UP/DOWN: SCROLL   2: BACK",0
 f_hrel     .byte "UP/DOWN, 1: DOWNLOAD, 2: BACK",0
 f_viewing  .byte "PIXELKID_07 IS VIEWING THIS THREAD.",0

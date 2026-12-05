@@ -6,7 +6,8 @@
   rem  pixelkid_07's latest release: 1 downloads it (the slop ROM, bank 2),
   rem  and after its crash Arthur writes the review (forumrev, below) and
   rem  posts it to the thread, where a regular answers him.
-  rem    thread list   up/down pick, 1 read, 2 log off (to the menu)
+  rem    thread list   up/down pick, 1 read, 2 log off (to the menu; in the
+  rem                  story only once the evening's review is posted)
   rem    a thread      up/down scroll, 1 download (the release), 2 back
   rem    the review    up/down the line, left/right the words, 1 post
   rem ======================================================================
@@ -148,6 +149,18 @@ end
 end
 
 fleave
+  rem in the story, not before the evening's game: Arthur has to play
+  rem pixelkid_07's new release, and post his review (rev_done), before he
+  rem can log off (Sunday has no release)
+  if story = 0 then goto fleave2
+  if night > 3 then goto fleave2
+  t = rev_done[fday]
+  if t then goto fleave2
+  rem not yet: the cursor goes to the release, with a buzz
+  fsel = 0
+  sfxid = 5 : gosub playsfx
+  goto flistloop
+fleave2
   asm
   jsr c_leave
 end

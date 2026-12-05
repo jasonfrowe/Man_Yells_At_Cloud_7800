@@ -172,7 +172,10 @@ titleloop0
   rem    1 a cutscene (bank 7)   2 the day job   3 the evening (forum)
   rem    4 the porch   5 the storm (bank 8)   6 the mirror   7 the end
   rem    8 the potluck (bank 8, with the storm)
-  rem    9 the night passes, 10 the commute (bank 8 too)
+  rem    9 the night passes, 10 the commute (bank 8 too; its day is the
+  rem    job's: on 3, the morning after the storm), 11 the walk home (the
+  rem    story opens on one; then after each job, its day the job's), 12 a
+  rem    clear night (Friday: no Cloud)
   rem ======================================================================
 storyrun
   t = chap + chap
@@ -185,7 +188,9 @@ storyrun
   if u = 6 then goto mirror bank6
   if u = 8 then goto potluck bank8
   if u = 9 then goto nightfall bank8
-  if u = 10 then goto commute bank8
+  if u = 10 then night = v : goto commute bank8
+  if u = 11 then night = v : goto homecoming bank8
+  if u = 12 then goto clearnight bank8
   goto gametitle
 scenedone
   characterset font
@@ -193,11 +198,17 @@ scenedone
   chap = chap + 1
   goto storyrun
 
+  rem  Tuesday evening: home from work, the forum, the porch. Wednesday
+  rem  and Thursday: the job, home, the forum, the porch (Thursday's ends
+  rem  in the storm). Friday: the last job, at a scorched NimbusWorks, home,
+  rem  and a clear night. Saturday: the mirror and the potluck; Sunday's
+  rem  forum.
   data storystep
-  1, 0, 10, 0, 2, 1, 1, 1, 3, 1, 1, 2, 4, 1, 9, 0
-  1, 3, 10, 0, 2, 2, 1, 4, 3, 2, 1, 5, 4, 2, 9, 0
-  1, 6, 10, 0, 2, 3, 1, 7, 3, 3, 1, 8, 4, 3
-  5, 0, 1, 9, 6, 0, 1, 10, 8, 0, 1, 11, 3, 4, 1, 12, 7, 0
+  11, 0, 1, 0, 3, 1, 1, 1, 4, 1, 9, 0
+  1, 2, 10, 1, 2, 1, 11, 1, 1, 3, 3, 2, 1, 4, 4, 2, 9, 0
+  1, 5, 10, 2, 2, 2, 11, 2, 1, 6, 3, 3, 1, 7, 4, 3, 5, 0
+  1, 8, 10, 3, 2, 3, 11, 3, 1, 9, 12, 0
+  1, 10, 6, 0, 1, 11, 8, 0, 1, 12, 3, 4, 1, 13, 7, 0
 end
 
   rem ======================================================================

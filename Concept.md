@@ -40,7 +40,7 @@ Arthur tears into each game, writes a 1-star review, then walks onto his porch a
 
 The sky listens. A great cumulus cloud absorbs his anger, swells, and rains on him until he calms down. It leaves one quiet line of text in the rain each night.
 
-On the third night the Cloud, heavy with everything Arthur has yelled into it, drifts across town and stops over the **NimbusWorks data centre**: the machine Arthur's punch cards have been feeding, the one turning out the slop. It lets go. Lightning walks down the server racks, and with every strike the Cloud writes **hex** straight into the machines, byte by byte. Not slop this time: one game, made for one player.
+On the third night (Thursday) the Cloud, heavy with everything Arthur has yelled into it, drifts across town and stops over the **NimbusWorks data centre**: the machine Arthur's punch cards have been feeding, the one turning out the slop. It lets go. Lightning walks down the server racks, and with every strike the Cloud writes **hex** straight into the machines, byte by byte. Not slop this time: one game, made for one player.
 
 Saturday morning a thread appears with no hype, no box art and zero replies: **`0x7800_MIRROR.BIN`**. It boots into Arthur's own living room, drawn in 8-bit. Through the TV in that room he can walk into other rooms belonging to the forum regulars he argues with every night. And pixelkid_07 is there too.
 
@@ -74,13 +74,14 @@ The regulars are the same people Arthur argues with in the forum scenes, so the 
 
 ## 3. Structure (Reduced Scope)
 
-**Three days plus a finale.** Each day has three scenes, and the finale is the mirror ROM plus the potluck.
+**An evening, two full days, a last job, and a finale.** The story opens on Arthur coming home from work, so the player meets the forum and the porch before the punch cards. The first job is the next morning.
 
 | | Day job | Evening forum | Night porch |
 |---|---|---|---|
-| **Day 1 (Mon)** | 1 punch-card job | Break *SUPER PADDLE BALL DELUXE* | Yell. Cloud's first line. |
-| **Day 2 (Wed)** | 1 job | Break *CYBER NEON BLASTER* | Yell. Arthur's lines get softer. |
-| **Day 3 (Fri)** | 1 job (the whole card) | Break *7800 SKYWOLFENDOOMRIM*. | Yell. The Cloud's key line. Then **the storm** over the data centre. |
+| **Tue** | (walks home from NimbusWorks at sunset) | Break *SUPER PADDLE BALL DELUXE* | Yell. Cloud's first line. |
+| **Wed** | Job 1 (HELLO, the tutorial), then the walk home | Break *CYBER NEON BLASTER* | Yell. Arthur's lines get softer. |
+| **Thu** | Job 2 (CART 123456789), then the walk home | Break *7800 SKYWOLFENDOOMRIM*. Sue: NimbusWorks is the slop factory. | Yell. The Cloud's key line. Then **the storm** over the data centre. |
+| **Fri** | Job 3 (the whole card: PONG), at a storm-scorched NimbusWorks. Arthur now knows what the cards are for. Then the walk home. | | The porch, and a clear sky: no Cloud. It spent itself. |
 | **Finale (Sat)** | The MIRROR thread, then **the mirror ROM:** gather the cards, solve the two-person puzzles, run the deck. | | **Potluck on the porch.** Ending. |
 
 Totals: 3 punch-card jobs, 3 slop ROMs, 3 porch nights, 1 mirror chapter, the ending. Short cutscenes (picture or portrait over 40-column teletype text, as in Gamma Force) link the scenes.
@@ -190,6 +191,7 @@ The phrase lists grow each day. On **Day 3** a new kind of option appears in eve
 - **Story beats in the threads:** Sue's "@PIXELKID_07 - YOU THERE?" and DocMaria pointing at the pinned 7800basic thread (day 2), Sue tracing the slop to a generator at NimbusWorks, where Arthur works (day 3), and "HOW DID YOU ALL START?". pixelkid never replies to anyone.
 - **Download:** button 1 in the release thread runs the slop ROM. Its crash goes to the review builder.
 - **The review builder:** three lines (the opener, the bugs, the verdict). Up and down pick the line, left and right the words. Each slot offers its day's phrases and earlier ones. The bugs slot offers a complaint only for a bug Arthur actually saw. On day 3 every slot gets a kind option, and for the bugs it's a "me too" for a bug he saw ("GHOST BALLS! WE'VE ALL BEEN THERE.", "THE SWITCH TRICK MADE ME LAUGH."), never a fix. The screen's help line: "LEFT-RIGHT: SELECT RESPONSE   1: POST". Button 1 posts it.
+- **No skipping the games (story):** on the three release evenings Arthur can't log off until he has broken that night's slop ROM and posted his review. Button 2 on the thread list buzzes and puts the cursor on pixelkid's release; the help line says "THE KID POSTED AGAIN." Sunday's epilogue and the prototype menu aren't locked.
 - **After posting:** the thread shows Arthur's review and a regular's reply (Hal's "OOF. TOUGH CROWD, ARTHUR.", Sue's "WE WERE ALL NEW ONCE, ARTHUR. THE KID NEEDS A HELLO, NOT A GRADE.", Hal's "SAME OLD ARTHUR."). On day 3 a kind review gets DocMaria's "...ARTHUR? ARE YOU FEELING OK?". The game keeps each day's phrases and how many were kind (`rev_ph`, `rev_kind`) for pixelkid's dialogue in the finale.
 - The forum plays its own POKEY loop (`MUS_FORUM`: C major, Am F C G, a modem-handshake chirp at the top).
 - Each slop ROM crashes its own way (see the slop ROM table): day 1 the overflow (five seconds of garbage digits first), day 2 the ball speeds up with every hit and on the 6th flies through the walls, wrapping round the screen top to bottom and side to side eight times before it's gone ("ERR / BALL NOT FOUND"), day 3 each flip of the left difficulty switch adds a paddle; the sixth fills the court (the paddle's locked), two volleys go back and forth, and on the third the ball sticks inside; five seconds of hang, then "HANG / PADDLE OVERFLOW". Day 3's bottom wall says FLIP LEFT DIFFICULTY. On days 2 and 3 the score and combo overflow only look broken (the combo sticks at 128).
@@ -350,6 +352,8 @@ The unlock is kept in the High Score Cart or SaveKey if one is present. Without 
 | Forum | A light POKEY "dial-up nostalgia" loop. |
 | Porch (yelling) | A POKEY beat that drives the Cloud's breathing, and gets tenser as the Cloud darkens. |
 | Rain | Warm POKEY bass and pads plus a filtered noise downpour. |
+| Cutscenes | Their own theme (`MUS_STORY`): chiptune arcade, G major, slow, the lead echoed on the pad. It starts with every part playing, since a cutscene is only a few pages. |
+| The walks to and from work | `MUS_COMMUTE`: motorik (Kraftwerk), D major, a walking pace, full from the first bar. The nights between the days and the clear night stay quiet. |
 | Potluck and credits | The full theme, warm. |
 
 **Dual POKEY,** laid out like Cosmic Arc II: POKEY 1 at `$0450` (`set pokeysupport $450`) and POKEY 2 at `$0440`, with the a78 header's dual-POKEY flag set. The music comes from Cosmic Arc II's `tools/music.py` stream format and the vendored `musicgen` composer: six voices.
@@ -378,7 +382,7 @@ The rain's noise and the porch beat's kick get their own channels, so the beat t
 - **Rain and text effects:** the rain is **animated character tiles** (cheap for MARIA), with a few sprite drops near Arthur. Speech bubbles are sprites, with a small cap on how many exist at once. Measure the DMA load per line with `tools/dmalog.py`.
 - **Text:** 40-column teletype text in the Gamma Force cutscene style. The script lives in one file (`storyboard/script.txt`) and is generated into banks.
 - **As built (prototype 6):** the title (STORY or PROTOTYPES) and the story's sequencer are in the fixed bank: a table of steps (a cutscene, the day job, the evening, the porch, the storm, the mirror, the potluck), each scene ending at `scenedone`, which goes on to the next. The cutscenes (bank 7) are the 40-column engine with the forum's portraits (and the Cloud's), typed two letters a frame. The storm (bank 8) has its own graphics block: the data centre, the bolt; the Cloud's hex is a 7800's real boot code, then ASCII ("7800 MIRROR STAY FOR THE MEAL. FOR: ARTHUR"). Title and potluck music are generated (`MUS_TITLE`, `MUS_POTLUCK`). The manual is `docs/manual/` (`tools/make_manual.py`: HTML to PDF with Chrome, the screenshots from the tests).
-- **Between the days:** after a night's porch, Arthur goes in to bed, Z's float from the house, the moon rises over the yard, crosses and sets, and dawn comes. After the morning's cutscene, the commute: Arthur sets off from the porch, and walks in at NimbusWorks (the storm's building, by day). Day 1 has the commute only.
+- **Between the days:** after a night's porch, Arthur goes in to bed, Z's float from the house, the moon rises over the yard, crosses and sets, and dawn comes. After the morning's cutscene, the commute: Arthur sets off from the porch, and walks in at NimbusWorks (the storm's building, by day). The story opens with the commute backwards: out of NimbusWorks at sunset, home to the porch at dusk (Tuesday), and Arthur walks home the same way after every job, before the evening's forum. Friday's commute goes to the storm's NimbusWorks (the sign flickers, the racks are dark), and Friday night is a clear night: Arthur comes out, finds no Cloud, and goes in.
 - **Not yet:** the Soul Meter (4.6) isn't built; nothing depends on it.
 - **Bank layout (rough):** core and title; punch-card engine and puzzles; forum and review builder; the slop ROMs (one engine with each game's bug as a flag); porch; mirror; cutscenes and text; music.
 - **Testing:** headless scripted play with the a7800 fork (`play.sh`-style input scripts, screenshots and memory peeks). Each slop ROM's exploit and each puzzle's solution should be an automated test.
@@ -416,6 +420,8 @@ The rain's noise and the porch beat's kick get their own channels, so the beat t
 - **Saves:** both the High Score Cart and SaveKey. A free SaveKey range is to be found when needed.
 - **The day job:** one job a day, CNT and LOOP in place of SHIFT and JMP, hints in the manual (a full manual, as computers used to come with), Cloud Assist always there.
 - **Where the mirror ROM comes from:** the Cloud's lightning over the NimbusWorks data centre, writing hex into the slop machine: a game made just for the player (the storm cutscene, 4.3b).
+
+- **The week's order:** the story opens on Tuesday evening (home from work, the forum, the porch), so the punch cards aren't the player's first scene. The jobs run Wednesday to Friday; the PONG job is the morning after the storm, after Sue's slop-factory thread, so Arthur punches it knowing where it goes.
 
 ## 9. Open Questions
 

@@ -2,7 +2,7 @@
 c_strlo .byte <c_s0,<c_s1,<c_s2,<c_s3,<c_s4,<c_s5,<c_s6,<c_s7,<c_s8,<c_s9,<c_s10,<c_s11,<c_s12,<c_s13,<c_s14,<c_s15,<c_s16,<c_s17,<c_s18,<c_s19,<c_s20,<c_s21,<c_s22,<c_s23,<c_s24,<c_s25,<c_s26,<c_s27,<c_s28,<c_s29,<c_s30,<c_s31,<c_s32,<c_s33,<c_s34
 c_strhi .byte >c_s0,>c_s1,>c_s2,>c_s3,>c_s4,>c_s5,>c_s6,>c_s7,>c_s8,>c_s9,>c_s10,>c_s11,>c_s12,>c_s13,>c_s14,>c_s15,>c_s16,>c_s17,>c_s18,>c_s19,>c_s20,>c_s21,>c_s22,>c_s23,>c_s24,>c_s25,>c_s26,>c_s27,>c_s28,>c_s29,>c_s30,>c_s31,>c_s32,>c_s33,>c_s34
 c_s0 .byte "NIMBUSWORKS DATA ENTRY",0
-c_s1 .byte "DAY ",0
+c_s1 .byte "JOB ",0
 c_s2 .byte "TARGET:",0
 c_s3 .byte "OUTPUT:",0
 c_s4 .byte "1: PUNCH A HOLE  2: RUN CARD",0

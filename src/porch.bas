@@ -469,16 +469,16 @@ raintext
 arthurtext
   if night = 2 then goto arthur2
   if night = 3 then goto arthur3
-  t = 0 : u = 7 : gosub typed : if x then plotchars arhuh 3 0 5 x
-  t = 7 : u = 18 : gosub typed : if x then plotchars arfeel 3 0 6 x
+  t = 0 : u = 7 : gosub typed : if x then plotchars arhuh 3 8 5 x
+  t = 7 : u = 18 : gosub typed : if x then plotchars arfeel 3 8 6 x
   v = 25 : goto arthurdone
 arthur2
-  t = 0 : u = 18 : gosub typed : if x then plotchars arfeel 3 0 5 x
-  t = 18 : u = 10 : gosub typed : if x then plotchars arthanks 3 0 6 x
+  t = 0 : u = 18 : gosub typed : if x then plotchars arfeel 3 8 5 x
+  t = 18 : u = 10 : gosub typed : if x then plotchars arthanks 3 8 6 x
   v = 28 : goto arthurdone
 arthur3
-  t = 0 : u = 18 : gosub typed : if x then plotchars arfeel 3 0 5 x
-  t = 18 : u = 17 : gosub typed : if x then plotchars arcloud 3 0 6 x
+  t = 0 : u = 18 : gosub typed : if x then plotchars arfeel 3 8 5 x
+  t = 18 : u = 17 : gosub typed : if x then plotchars arcloud 3 8 6 x
   v = 35
 arthurdone
   if tc >= v && pagedone = 0 then pagedone = 1

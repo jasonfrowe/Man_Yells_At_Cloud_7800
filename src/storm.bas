@@ -1,5 +1,5 @@
   rem ======================================================================
-  rem  THE STORM (prototype 6, bank 8): Friday night, after the porch. The
+  rem  THE STORM (prototype 6, bank 8): Thursday night, after the porch. The
   rem  Cloud, heavy with everything Arthur yelled, drifts over the
   rem  NimbusWorks data centre, darkens, and lets go. Each strike writes a
   rem  row of hex into the machines (typed along the bottom): real 7800
@@ -404,13 +404,51 @@ end
   rem  goes in to bed; the moon comes up over the yard, crosses, and sets;
   rem  dawn (nightfall, to scenedone). Then, after the morning's cutscene,
   rem  the commute: the porch in the morning, Arthur sets off; NimbusWorks
-  rem  by day, and he goes in (commute, to the day job).
+  rem  by day, and he goes in (commute, to the day job). On Friday
+  rem  (night = 3) NimbusWorks is the storm's: its sign flickers, the racks
+  rem  are dark. The story opens with the commute backwards (homecoming):
+  rem  out of NimbusWorks at sunset, and home to the porch; and after each
+  rem  job Arthur walks home the same way (Friday's from the storm's
+  rem  NimbusWorks). And Friday,
+  rem  after the storm, a clear night (clearnight): Arthur comes out, looks
+  rem  up at a sky with no Cloud in it, and goes in. The walks to and from
+  rem  work have their own music (MUS_COMMUTE); the nights are quiet.
   rem ======================================================================
 
   dim nax = $2210
   dim nmx = $2211
 
 nightfall
+  gosub nsetup
+  savescreen
+  pkn = 0 : nax = 12
+  goto nloop
+clearnight
+  gosub nsetup
+  rem (the Cloud's gone: more stars)
+  plotchars nstar 0 40 1 1
+  plotchars nstar 0 132 1 1
+  plotchars nstar 0 84 3 1
+  plotchars nstar 0 152 5 1
+  plotchars nstar 0 28 4 1
+  savescreen
+  pkn = 5 : nax = 1
+nloop
+  restorescreen
+  frm = frm + 1
+  if pkt < 255 then pkt = pkt + 1
+  if pkn = 0 then gosub nin
+  if pkn = 1 then gosub nmoon
+  if pkn = 2 then gosub ndawn
+  if pkn = 5 then gosub nout
+  if pkn = 6 then gosub nlook
+  drawscreen
+  BACKGRND = pkbg
+  if switchreset then reboot
+  if pkn <> 3 then goto nloop
+  goto scenedone
+  rem the porch at night (nightfall's, clearnight's)
+nsetup
   asm
   jsr mus_stop
 end
@@ -427,20 +465,22 @@ end
   plotchars nstar 0 144 3 1
   plotchars nstar 0 64 2 1
   plotchars nstar 0 96 4 1
-  savescreen
-  pkt = 0 : pkn = 0 : nax = 12 : nmx = 158
-nloop
-  restorescreen
-  frm = frm + 1
-  if pkt < 255 then pkt = pkt + 1
-  if pkn = 0 then gosub nin
-  if pkn = 1 then gosub nmoon
-  if pkn = 2 then gosub ndawn
-  drawscreen
-  BACKGRND = pkbg
-  if switchreset then reboot
-  if pkn < 3 then goto nloop
-  goto scenedone
+  pkt = 0 : nmx = 158
+  return
+  rem 5: Arthur comes out (habit), to the porch's edge
+nout
+  t = frm & 1 : if t then nax = nax + 1
+  t = frm & 8 : t = t / 8 : u = 112 + t
+  plotsprite arthur0 2 nax u 0 2
+  if nax = 44 then pkn = 6 : pkt = 0
+  return
+  rem 6: he looks up: nothing there; then he goes in (0)
+nlook
+  plotsprite arthur0 2 nax 112 0 2
+  if pkt > 60 && pkt < 180 then plotchars '?' 0 52 6
+  if pkt < 240 then return
+  pkn = 0 : pkt = 0
+  return
   rem 0: Arthur goes in (left, into the house)
 nin
   t = frm & 1 : if t then nax = nax - 1
@@ -466,10 +506,71 @@ ndawn
   if pkt > 120 then pkn = 3
   return
 
+  rem the walk home: out of NimbusWorks at sunset, and up to the porch
+homecoming
+  asm
+  lda #MUS_COMMUTE
+  jsr mus_ensure
+end
+  characterset sfont
+  sfxon = 1 : AUDV0 = 0 : AUDV1 = 0
+  BACKGRND = $36
+  gosub ncolours
+  P0C1 = $1C
+  P5C1 = $02 : P5C2 = $06 : P5C3 = $C6
+  P7C1 = $04
+  rem (Friday, after the storm: the racks dark)
+  if night = 3 then P5C3 = $02
+  for x = 0 to 19 : srow7[x] = rackrow[x] : srow8[x] = rackrow[x] : next
+  t = 0 : gosub dcscene
+  savescreen
+  rem (out at the door: column 9)
+  nax = 70
+hloop1
+  restorescreen
+  frm = frm + 1
+  t = frm & 1 : if t then nax = nax + 1
+  t = frm & 8 : t = t / 8 : u = 128 + t
+  plotsprite arthur0 2 nax u 0 2
+  drawscreen
+  rem (and the sign flickers)
+  if night <> 3 then goto hloop1b
+  P0C1 = $04
+  t = rand & 7
+  if t = 0 then P0C1 = $00
+hloop1b
+  if switchreset then reboot
+  if nax < 160 then goto hloop1
+  rem the porch at dusk: in from the right, past the chair, and in
+  drawwait
+  characterset font
+  pkbg = $44 : BACKGRND = pkbg
+  gosub ncolours
+  P1C1 = $08 : P1C2 = $0A : P1C3 = $0E
+  gosub pkscene
+  plotsprite chair 7 30 112 0 2
+  savescreen
+  nax = 160 : pkt = 0
+hloop2
+  restorescreen
+  frm = frm + 1
+  t = frm & 1 : if t then nax = nax - 1
+  t = frm & 8 : t = t / 8 : u = 112 + t
+  if nax then plotsprite arthur0 2 nax u 0 2
+  drawscreen
+  rem (the sun goes down while he walks)
+  if nax = 100 then pkbg = $42
+  if nax = 50 then pkbg = $82
+  BACKGRND = pkbg
+  if switchreset then reboot
+  if nax then goto hloop2
+  goto scenedone
+
   rem the commute: out of the house, and in at NimbusWorks
 commute
   asm
-  jsr mus_stop
+  lda #MUS_COMMUTE
+  jsr mus_ensure
 end
   characterset font
   sfxon = 1 : AUDV0 = 0 : AUDV1 = 0
@@ -494,6 +595,8 @@ cloop1
   P0C1 = $44
   P5C1 = $02 : P5C2 = $06 : P5C3 = $C6
   P7C1 = $04
+  rem (after the storm: the racks dark)
+  if night = 3 then P5C3 = $02
   for x = 0 to 19 : srow7[x] = rackrow[x] : srow8[x] = rackrow[x] : next
   t = 0 : gosub dcscene
   savescreen
@@ -506,6 +609,12 @@ cloop2
   rem (in at the door: column 9)
   if nax < 70 then plotsprite arthur0 2 nax u 0 2
   drawscreen
+  rem (after the storm, the sign flickers)
+  if night <> 3 then goto cloop3
+  P0C1 = $04
+  t = rand & 7
+  if t = 0 then P0C1 = $00
+cloop3
   if switchreset then reboot
   if nax < 100 then goto cloop2
   characterset font
