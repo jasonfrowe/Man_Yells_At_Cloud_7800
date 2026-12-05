@@ -1,0 +1,26 @@
+{
+  "slug": "myac",
+  "title": "Man Yells at Cloud",
+  "title_accent": "at Cloud",
+  "tagline": "A story game for the Atari 7800: punch cards, broken Pong, and a very patient cloud",
+  "rom": "build/myac.a78",
+  "build": "tools/build.sh",
+  "ready": "Press Z to start the story. Click or press a key for sound.",
+  "controls": [
+    ["Joystick", "the arrow keys"],
+    ["Button 1: go on, choose, punch, read, post", "[Z]"],
+    ["Button 2: run the card, back, log off", "[X]"],
+    ["The title", "[↑] [↓] STORY or PROTOTYPES, [Z] starts"],
+    ["The day job", "[↑] [↓] [←] [→] the card's cursor, [Z] punches a hole, [X] runs the card"],
+    ["The forum", "[↑] [↓] pick a thread, [Z] reads or downloads; the review: [↑] [↓] the line, [←] [→] the words, [Z] posts"],
+    ["The porch", "yell with [Z] or [X] on the beat, while the dots are yellow and over the Cloud"],
+    ["The mirror", "walk with the arrows, [Z] talks and uses, [X] wait or follow; a friend joins with player 2's [N]"]
+  ],
+  "about": [
+    "Arthur, a retired mainframe programmer, spends his days punching cards at NimbusWorks, his evenings breaking the broken Pong clones flooding the 7800 homebrew forum, and his nights yelling at a very patient cloud. Then a strange ROM shows him his own living room, and the people he's been arguing with every night.",
+    "Everyone is welcome in retrogaming. Don't just leave slop and run: stay and enjoy the meal.",
+    "Music on two POKEY chips, as on the AstroCart; it falls back to one. The <a href=\"https://github.com/jasonfrowe/Man_Yells_At_Cloud_7800/blob/main/docs/manual/Man_Yells_at_Cloud_Manual.pdf\">manual</a> has hints."
+  ],
+  "repo": "https://github.com/jasonfrowe/Man_Yells_At_Cloud_7800",
+  "image": "docs/manual/img/porch.png"
+}

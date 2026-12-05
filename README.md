@@ -9,6 +9,11 @@ people he's been arguing with every night.
 Everyone is welcome in retrogaming. Don't just leave slop and run: stay
 and enjoy the meal.
 
+**[▶ Play it in your browser](https://jasonfrowe.github.io/Man_Yells_At_Cloud_7800/)**
+(keyboard or gamepad: the arrows, [Z] and [X]). It runs in
+[js7800_astrocart](https://github.com/jasonfrowe/js7800_astrocart), an
+Atari 7800 emulator with the AstroCart's second POKEY.
+
 **Status:** the whole story plays from the title (STORY): a week of
 cutscenes, day jobs, evenings and nights, the storm over NimbusWorks, the
 mirror, the potluck, Sunday's forum and the credits. PROTOTYPES has each
@@ -101,6 +106,7 @@ then `.venv/bin/python tools/gfx.py`.
 | `tools/test_mirror.sh`, `tools/emu/mirrortest.lua` | Headless test: the mirror |
 | `tools/dmalog.py` | MARIA's DMA load per line (`A7800_DMA_LOG`, from the a7800 fork) |
 | `tools/snap.sh` | Headless screenshots, with scripted inputs |
+| `web/game.json`, `.github/workflows/web.yml` | The browser player on GitHub Pages (js7800_astrocart's shared workflow) |
 
 ## Hardware
 
@@ -110,7 +116,7 @@ then `.venv/bin/python tools/gfx.py`.
 - No AstroCart Math Unit needed: the game is meant to run for everyone
 - Plays fully on a single POKEY (e.g. the 7800GD); the second POKEY adds layers
 - Saves to the High Score Cart or SaveKey/AtariVox (optional)
-- Tested on real hardware with the AstroCart V4 and the 7800GD
+- Tested on real hardware with the [AstroCart V4](https://github.com/jasonfrowe/Atari_AstroCart_v4) and the 7800GD
 
 ## Related projects
 
